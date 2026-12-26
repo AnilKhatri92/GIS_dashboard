@@ -130,17 +130,48 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 8px;
-    background: var(--surface);
+    background: linear-gradient(155deg, var(--surface), var(--background));
 }
-.gis .district-map svg { width: 100%; height: clamp(260px, 34vw, 470px); }
+.gis .analytics:has(.district-explorer) {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+}
+.gis .district-map svg {
+    width: 100%;
+    height: clamp(285px, 40vw, 550px);
+    animation: map-reveal 240ms ease-out both;
+}
+@keyframes map-reveal {
+    from { opacity: .55; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 .gis .map-area {
-    fill: var(--line);
+    fill: var(--map-tone, var(--line));
     fill-rule: evenodd;
     stroke: var(--surface);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
+    transition: filter var(--motion), stroke var(--motion), stroke-width var(--motion);
 }
-.gis .map-area.mapped { cursor: pointer; fill: #4281cd; }
+.gis .map-area.mapped { cursor: pointer; }
+.gis .tone-small { --map-tone: #aecdf6; }
+.gis .tone-medium { --map-tone: #649feb; }
+.gis .tone-large { --map-tone: #5259c4; }
+.gis .tone-largest { --map-tone: #613593; }
+.gis .tone-fully { --map-tone: #248752; }
+.gis .tone-partially { --map-tone: #dda62f; }
+.gis .tone-uncovered { --map-tone: #bd4d62; }
+.gis .tone-other { --map-tone: #73829c; }
+.gis .map-legend { display: grid; gap: 4px; padding: 6px 8px 2px; font-size: .84rem; }
+.gis .map-legend strong { color: var(--ink); }
+.gis .map-legend ul { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; padding: 0; margin: 0; }
+.gis .map-legend li { display: flex; align-items: center; gap: 6px; }
+.gis .map-swatch {
+    width: .85rem;
+    height: .85rem;
+    border-radius: 4px;
+    background: var(--map-tone, var(--line));
+    border: 1px solid var(--control-line);
+}
 .gis .map-count {
     fill: #fff;
     stroke: #16345c;
@@ -150,13 +181,16 @@
     font-weight: 750;
     pointer-events: none;
 }
-.gis .map-area.mapped:hover, .gis .map-area.selected { fill: #1e40af; }
-.gis[data-theme="dark"] .map-area.mapped:hover, .gis[data-theme="dark"] .map-area.selected { fill: #7dd3fc; }
+.gis .map-area.mapped:hover, .gis .map-area.selected {
+    filter: brightness(1.12);
+    stroke: var(--ink);
+    stroke-width: 2px;
+}
 .gis .state-list {
     display: grid;
     align-content: start;
     gap: 6px;
-    max-height: clamp(260px, 34vw, 470px);
+    max-height: clamp(285px, 40vw, 550px);
     overflow-y: auto;
     padding: 4px;
 }
@@ -172,11 +206,13 @@
 .gis .map-back { justify-self: start; }
 .gis .map-status:empty, .gis .district-details:empty { display: none; }
 .gis .district-details { padding: 12px; border-radius: 12px; background: var(--surface); }
+.gis .district-details:not(:empty) { animation: map-reveal 200ms ease-out both; }
 .gis .district-details h3 { margin: 0; color: var(--ink); }
 .gis .district-details dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px 12px; }
 .gis .district-details dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 1000px) {
     .gis .plot.district-explorer { grid-template-columns: minmax(0, 1fr); }
+    .gis .analytics:has(.district-explorer) { grid-template-columns: minmax(0, 1fr); }
 }
 .gis .metric { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin-top: 14px; }
 .gis .metric progress { width: 100%; grid-column: 1 / -1; accent-color: var(--primary); }
