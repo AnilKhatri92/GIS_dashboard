@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GIS Dashboard</title>
     <link rel="stylesheet" href="<c:url value='/dashboard.css'/>">
-    <script defer src="<c:url value='/dashboard.js'/>"></script>
+    <script type="module" src="<c:url value='/dashboard.js'/>"></script>
     <meta name="district-import-url" content="<c:url value='/district-import'/>">
 </head>
 <body class="gis">
@@ -27,7 +27,6 @@
                 <span data-text="workspace">Workspace / Dashboard</span>
             </div>
             <div class="toolbar">
-                <button type="button" id="language" lang="mr">मराठी</button>
                 <button type="button" id="theme" aria-pressed="false" data-text="theme">Dark theme</button>
             </div>
         </header>

@@ -116,24 +116,68 @@
 .gis .analytics { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 .gis .plot { margin-top: 12px; min-height: 165px; position: relative; display: grid; place-items: center; text-align: center; color: var(--muted); background-color: var(--background); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 12.5% 25%; border: 1px solid var(--line); border-radius: 12px; }
 .gis .plot svg { display: block; width: 100%; aspect-ratio: 2; color: var(--focus); }
-.gis .plot.state-list {
-    display: grid;
-    place-items: stretch;
-    align-content: start;
-    max-height: 290px;
-    overflow-y: auto;
-    padding: 8px 12px;
+.gis .plot.district-explorer {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    justify-items: stretch;
+    gap: 12px;
+    padding: 12px;
     text-align: left;
     background-image: none;
 }
-.gis .state-list > div {
+.gis .district-map {
+    min-height: 260px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px;
+    background: var(--surface);
+}
+.gis .district-map svg { width: 100%; height: clamp(260px, 34vw, 470px); }
+.gis .map-area {
+    fill: var(--line);
+    fill-rule: evenodd;
+    stroke: var(--surface);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+.gis .map-area.mapped { cursor: pointer; fill: #4281cd; }
+.gis .map-count {
+    fill: #fff;
+    stroke: #16345c;
+    stroke-width: 4;
+    paint-order: stroke;
+    font-size: 88px;
+    font-weight: 750;
+    pointer-events: none;
+}
+.gis .map-area.mapped:hover, .gis .map-area.selected { fill: #1e40af; }
+.gis[data-theme="dark"] .map-area.mapped:hover, .gis[data-theme="dark"] .map-area.selected { fill: #7dd3fc; }
+.gis .state-list {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    max-height: clamp(260px, 34vw, 470px);
+    overflow-y: auto;
+    padding: 4px;
+}
+.gis .state-list button {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 8px 4px;
-    border-bottom: 1px solid var(--line);
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 .gis .state-list strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.gis .map-back, .gis .map-status, .gis .district-details, .gis .map-source { grid-column: 1 / -1; }
+.gis .map-back { justify-self: start; }
+.gis .map-status:empty, .gis .district-details:empty { display: none; }
+.gis .district-details { padding: 12px; border-radius: 12px; background: var(--surface); }
+.gis .district-details h3 { margin: 0; color: var(--ink); }
+.gis .district-details dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 6px 12px; }
+.gis .district-details dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+    .gis .plot.district-explorer { grid-template-columns: minmax(0, 1fr); }
+}
 .gis .metric { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin-top: 14px; }
 .gis .metric progress { width: 100%; grid-column: 1 / -1; accent-color: var(--primary); }
 .gis[data-theme="dark"] .metric progress { accent-color: #93c5fd; }

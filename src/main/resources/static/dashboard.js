@@ -1,63 +1,39 @@
 "use strict";
 
+import { drawDistrictMap, lgdCode, showDistrictDetails } from "./district-map.js";
+
 const messages = {
-    en: {
-        skip: "Skip to content", navigation: "Dashboard sections", overview: "Overview",
-        analytics: "Analytics", records: "Records", workspace: "Workspace / Dashboard",
-        theme: "Dark theme", title: "GIS Dashboard",
-        description: "Explore geographic records, track their status and export filtered results.",
-        import: "Import Excel or GeoJSON", filters: "Filters", from: "From", to: "To", status: "Status",
-        all: "All statuses", complete: "Complete", pending: "Pending", other: "Unspecified",
-        reset: "Reset filters", summary: "Summary", plot: "Location overview",
-        plotHelp: "Longitude and latitude · point records only · no basemap",
-        breakdown: "Status breakdown", search: "Search records", export: "Export CSV",
-        name: "Name", date: "Date", coordinates: "Coordinates", prev: "Previous", next: "Next",
-        empty: "Import a district Excel workbook or GeoJSON FeatureCollection to get started.",
-        noMatch: "No records match these filters.", noPoints: "No matching point coordinates.",
-        invalid: "Could not read this file. Select a valid GeoJSON FeatureCollection (up to 10 MB and 10,000 features).",
-        imported: "Imported", loading: "Reading file…", unnamed: "Unnamed record",
-        invalidExcel: "Could not import the Excel file. Use a district .xlsx workbook with State Name, District LGD Code and District Name (In English), up to 10 MB and 10,000 districts.",
-        district: "District", state: "State / UT", allStates: "All states and UTs", lgd: "LGD code", localName: "Local name",
-        pesa: "PESA status", coverage: "PESA coverage", fully: "Fully covered", partially: "Partially covered",
-        uncovered: "Not covered", districts: "Districts", states: "States / UTs",
-        stateBreakdown: "Districts by state / UT", stateHelp: "Counts reflect the current filters.",
-        plotted: "Points plotted", invalidRange: "The end date must not precede the start date."
-    },
-    mr: {
-        skip: "मुख्य मजकुराकडे जा", navigation: "डॅशबोर्डचे विभाग", overview: "आढावा",
-        analytics: "विश्लेषण", records: "नोंदी", workspace: "कार्यस्थळ / डॅशबोर्ड",
-        theme: "गडद थीम", title: "जीआयएस डॅशबोर्ड",
-        description: "भौगोलिक नोंदी पहा, त्यांची स्थिती तपासा आणि निवडक निकाल निर्यात करा.",
-        import: "Excel किंवा GeoJSON आयात करा", filters: "गाळण्या", from: "पासून", to: "पर्यंत", status: "स्थिती",
-        all: "सर्व स्थिती", complete: "पूर्ण", pending: "प्रलंबित", other: "निर्दिष्ट नाही",
-        reset: "गाळण्या रीसेट करा", summary: "सारांश", plot: "स्थानांचा आढावा",
-        plotHelp: "रेखांश आणि अक्षांश · फक्त बिंदू नोंदी · आधार नकाशा नाही",
-        breakdown: "स्थितीनुसार नोंदी", search: "नोंदी शोधा", export: "CSV निर्यात करा",
-        name: "नाव", date: "दिनांक", coordinates: "निर्देशांक", prev: "मागील", next: "पुढील",
-        empty: "सुरू करण्यासाठी जिल्ह्यांची Excel फाइल किंवा GeoJSON FeatureCollection आयात करा.",
-        noMatch: "गाळण्यांशी जुळणाऱ्या नोंदी नाहीत.", noPoints: "जुळणारे बिंदू निर्देशांक नाहीत.",
-        invalid: "फाइल वाचता आली नाही. वैध GeoJSON FeatureCollection निवडा (कमाल १० MB आणि १०,००० नोंदी).",
-        imported: "आयात केले", loading: "फाइल वाचत आहे…", unnamed: "नाव नसलेली नोंद",
-        invalidExcel: "Excel आयात करता आली नाही. State Name, District LGD Code आणि District Name (In English) असलेली .xlsx फाइल निवडा (कमाल १० MB आणि १०,००० जिल्हे).",
-        district: "जिल्हा", state: "राज्य / केंद्रशासित प्रदेश", allStates: "सर्व राज्ये व केंद्रशासित प्रदेश",
-        lgd: "एलजीडी कोड", localName: "स्थानिक नाव", pesa: "पेसा स्थिती", coverage: "पेसा व्याप्ती",
-        fully: "पूर्ण समावेश", partially: "अंशतः समावेश", uncovered: "समावेश नाही",
-        districts: "जिल्हे", states: "राज्ये / केंद्रशासित प्रदेश",
-        stateBreakdown: "राज्य / प्रदेशनिहाय जिल्हे", stateHelp: "दर्शवलेली संख्या सध्याच्या गाळण्यांनुसार आहे.",
-        plotted: "दर्शवलेले बिंदू", invalidRange: "अंतिम दिनांक प्रारंभ दिनांकाच्या आधी नसावा."
-    }
+    skip: "Skip to content", navigation: "Dashboard sections", overview: "Overview",
+    analytics: "Analytics", records: "Records", workspace: "Workspace / Dashboard",
+    theme: "Dark theme", title: "GIS Dashboard",
+    description: "Explore geographic records, track their status and export filtered results.",
+    import: "Import Excel or GeoJSON", filters: "Filters", from: "From", to: "To", status: "Status",
+    all: "All statuses", complete: "Complete", pending: "Pending", other: "Unspecified",
+    reset: "Reset filters", summary: "Summary", plot: "Location overview",
+    plotHelp: "Longitude and latitude · point records only · no basemap",
+    breakdown: "Status breakdown", search: "Search records", export: "Export CSV",
+    name: "Name", date: "Date", coordinates: "Coordinates", prev: "Previous", next: "Next",
+    empty: "Import a district Excel workbook or GeoJSON FeatureCollection to get started.",
+    noMatch: "No records match these filters.", noPoints: "No matching point coordinates.",
+    invalid: "Could not read this file. Select a valid GeoJSON FeatureCollection (up to 10 MB and 10,000 features).",
+    imported: "Imported", loading: "Reading file…", unnamed: "Unnamed record",
+    invalidExcel: "Could not import the Excel file. Use a district .xlsx workbook with State Name, District LGD Code and District Name (In English), up to 10 MB and 10,000 districts.",
+    district: "District", state: "State / UT", allStates: "All states and UTs", lgd: "LGD code", localName: "Local name",
+    pesa: "PESA status", coverage: "PESA coverage", fully: "Fully covered", partially: "Partially covered",
+    uncovered: "Not covered", districts: "Districts", states: "States / UTs",
+    stateBreakdown: "Districts by state / UT", stateHelp: "Select a state or its count to explore districts. Counts reflect the current filters.",
+    plotted: "Points plotted", invalidRange: "The end date must not precede the start date."
 };
 
 const byId = id => document.getElementById(id);
-const locale = () => language === "mr" ? "mr-IN" : "en-IN";
-const label = key => messages[language][key];
-const format = value => new Intl.NumberFormat(locale()).format(value);
+const locale = "en-IN";
+const label = key => messages[key];
+const format = value => new Intl.NumberFormat(locale).format(value);
 const statuses = ["complete", "pending", "other"];
 const coverageStatuses = ["fully", "partially", "uncovered", "other"];
 const coverageKeys = new Map([["fully covered", "fully"], ["partially covered", "partially"], ["not covered", "uncovered"]]);
 const pageSize = 10;
 const svgNamespace = "http://www.w3.org/2000/svg";
-let language = "en";
 let records = null;
 let districtMode = false;
 let filtered = [];
@@ -98,21 +74,11 @@ function showFeedback() {
 function renderPlot() {
     const panel = byId("plot");
     panel.replaceChildren();
-    panel.classList.toggle("state-list", districtMode);
+    panel.classList.toggle("district-explorer", districtMode);
     if (districtMode) {
         panel.removeAttribute("role");
         panel.removeAttribute("aria-label");
-        const totals = new Map();
-        for (const { state } of filtered) totals.set(state, (totals.get(state) ?? 0) + 1);
-        const ranked = [...totals].sort(([first, a], [second, b]) => b - a || first.localeCompare(second, locale()));
-        for (const [state, count] of ranked) {
-            const item = document.createElement("div");
-            const number = document.createElement("strong");
-            number.textContent = format(count);
-            item.append(state, number);
-            panel.append(item);
-        }
-        if (!ranked.length) panel.textContent = label("noMatch");
+        renderDistrictExplorer(panel);
         return;
     }
     panel.setAttribute("role", "img");
@@ -136,6 +102,85 @@ function renderPlot() {
     dots.setAttribute("stroke-linecap", "round");
     svg.append(dots);
     panel.append(svg);
+}
+
+function renderDistrictExplorer(panel) {
+    const selectedState = byId("state").value;
+    const title = byId("plot-title");
+    title.textContent = selectedState || "India · districts by state / UT";
+    byId("plot-help").textContent = selectedState ? "Select a district on the map or in the list to view its details." : label("stateHelp");
+    title.tabIndex = -1;
+    const map = document.createElement("div");
+    map.className = "district-map";
+    const list = document.createElement("div");
+    list.className = "state-list";
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", selectedState ? "Districts" : "States and district counts");
+    const details = document.createElement("div");
+    details.className = "district-details";
+    details.setAttribute("aria-live", "polite");
+    const status = document.createElement("p");
+    status.className = "map-status";
+    const source = document.createElement("small");
+    source.className = "map-source";
+    source.textContent = "Boundaries: LGD / BharatMaps, via DataMeet and Indian Admin Boundaries";
+    const selectState = state => {
+        byId("state").value = state;
+        page = 0;
+        refresh();
+        title.focus();
+    };
+    const states = new Map();
+    for (const record of filtered) {
+        if (!states.has(record.state)) states.set(record.state, { name: record.state, stateCode: record.stateCode, count: 0 });
+        states.get(record.state).count += 1;
+    }
+    const items = selectedState
+        ? [...filtered].sort((a, b) => a.name.localeCompare(b.name, locale))
+        : [...states.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, locale));
+    const selectEntry = entry => {
+        if (selectedState) showDistrictDetails(details, entry);
+        else selectState(entry.name);
+    };
+    if (selectedState) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "map-back";
+        back.textContent = "← Back to India";
+        back.addEventListener("click", () => selectState(""));
+        panel.append(back);
+    }
+    for (const entry of items) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = entry.name;
+        if (!selectedState) {
+            const number = document.createElement("strong");
+            number.textContent = format(entry.count);
+            button.append(" ", number);
+        }
+        button.addEventListener("click", () => selectEntry(entry));
+        list.append(button);
+    }
+    if (!items.length) list.textContent = label("noMatch");
+    panel.append(map, list, status, details, source);
+    const stateCode = selectedState && lgdCode(records.find(record => record.state === selectedState)?.stateCode);
+    if (selectedState && !stateCode) {
+        map.textContent = "A State Code is needed to draw this district map.";
+        return;
+    }
+    const entries = new Map();
+    let withoutCode = 0;
+    for (const entry of items) {
+        const code = lgdCode(selectedState ? entry.lgd : entry.stateCode);
+        if (code) entries.set(code, entry);
+        else withoutCode += 1;
+    }
+    drawDistrictMap(map, { stateCode, entries, onSelect: selectEntry, mapLabel: title.textContent }).then(missing => {
+        if (!status.isConnected || missing == null || !missing && !withoutCode) return;
+        status.textContent = format(missing + withoutCode) + " " + (selectedState ? "district" : "state / UT")
+            + " entries have no matching boundary and remain available in the list.";
+    });
 }
 
 function renderSummary() {
@@ -208,16 +253,16 @@ function refresh() {
     const to = districtMode ? "" : byId("to").value;
     const state = districtMode ? byId("state").value : "";
     const status = byId("status").value;
-    const query = byId("search").value.trim().toLocaleLowerCase(locale());
+    const query = byId("search").value.trim().toLocaleLowerCase(locale);
     const invalidRange = from && to && from > to;
     byId("to").setCustomValidity(invalidRange ? label("invalidRange") : "");
     if (invalidRange) byId("to").reportValidity();
-    const collator = new Intl.Collator(locale(), { sensitivity: "base", numeric: true });
+    const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
     filtered = (records ?? []).filter(record => !invalidRange && (!status || status === record.status)
         && (!state || state === record.state)
         && (!from || record.date >= from) && (!to || (record.date && record.date <= to))
         && (!query || [record.name || label("unnamed"), record.localName, record.state, record.lgd]
-            .some(value => value?.toLocaleLowerCase(locale()).includes(query))));
+            .some(value => value?.toLocaleLowerCase(locale).includes(query))));
     filtered.sort((first, second) => {
         const value = record => sortKey === "status" ? label(record.status) : record[sortKey];
         return direction * collator.compare(value(first), value(second));
@@ -364,17 +409,5 @@ function updateNavigation() {
 }
 window.addEventListener("hashchange", updateNavigation);
 updateNavigation();
-byId("language").addEventListener("click", event => {
-    language = language === "en" ? "mr" : "en";
-    document.documentElement.lang = language;
-    document.title = label("title");
-    event.currentTarget.textContent = language === "en" ? "मराठी" : "English";
-    event.currentTarget.lang = language === "en" ? "mr" : "en";
-    for (const element of document.querySelectorAll("[data-text]")) element.textContent = label(element.dataset.text);
-    for (const element of document.querySelectorAll("[data-label]")) element.setAttribute("aria-label", label(element.dataset.label));
-    byId("search").placeholder = label("search");
-    showFeedback();
-    refresh();
-});
 
 refresh();

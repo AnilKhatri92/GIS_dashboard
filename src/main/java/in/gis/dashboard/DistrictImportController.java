@@ -21,6 +21,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class DistrictImportController {
     private static final String DISTRICT = "district name in english";
     private static final String STATE = "state name";
+    private static final String STATE_CODE = "state code";
     private static final String LGD = "district lgd code";
     private static final String LOCAL_NAME = "district name in local language";
     private static final String PESA = "pesa status";
@@ -60,7 +61,8 @@ public class DistrictImportController {
             var state = value(row, columns, STATE, formatter);
             var lgd = value(row, columns, LGD, formatter);
             if (!name.isEmpty() && !state.isEmpty() && !lgd.isEmpty()) {
-                districts.add(new District(name, value(row, columns, LOCAL_NAME, formatter), state, lgd,
+                districts.add(new District(name, value(row, columns, LOCAL_NAME, formatter), state,
+                        value(row, columns, STATE_CODE, formatter), lgd,
                         value(row, columns, PESA, formatter)));
                 if (districts.size() > 10000) {
                     throw new IllegalArgumentException("Too many district records");
@@ -75,5 +77,5 @@ public class DistrictImportController {
         return index == null ? "" : formatter.formatCellValue(row.getCell(index)).trim();
     }
 
-    public record District(String name, String localName, String state, String lgd, String pesa) {}
+    public record District(String name, String localName, String state, String stateCode, String lgd, String pesa) {}
 }
